@@ -1,41 +1,70 @@
-# Resume Keyword Matcher
+# 📄 Resume Keyword Matcher
 
-A Python-based Resume Keyword Matcher that analyzes resumes against predefined job requirements, identifies matched and missing skills, and helps recruiters evaluate candidate suitability.
+**An automated resume screening and candidate ranking application built using Python and Streamlit.**
 
-## Project Overview
+Resume Keyword Matcher helps simplify the initial recruitment screening process by extracting information from resumes, identifying relevant technical skills, calculating keyword match percentages, and ranking candidates according to predefined job requirements.
 
-The Resume Keyword Matcher is designed to simplify the initial resume screening process. It extracts text from PDF and TXT resumes and compares the extracted content against a configurable list of required technical skills.
+---
 
-The project currently uses rule-based keyword matching to identify relevant skills.
+## 🚀 Project Overview
 
-## Features
+Recruiters often receive multiple resumes for a single job opening. Manually reviewing every resume and comparing technical skills can be time-consuming.
 
-- Extract text from PDF resumes.
-- Read TXT resume files.
-- Identify matched technical skills.
-- Identify missing required skills.
-- Support alternative skill names through aliases.
-- Configurable required skill list.
-- Case-insensitive skill matching.
-- Modular Python architecture.
+The Resume Keyword Matcher automates this initial screening process.
 
-## Tech Stack
+Users can upload multiple PDF or TXT resumes, define required skills, and analyze candidates based on keyword matching.
 
-- **Programming Language:** Python
-- **PDF Processing:** PyMuPDF
-- **Text Matching:** Python Regular Expressions
-- **Data Handling:** Pandas (planned)
-- **User Interface:** Streamlit (planned)
+The application identifies:
+- Skills present in each resume.
+- Missing required skills.
+- Resume keyword match percentage.
+- Candidate rankings.
+- Downloadable candidate analysis reports.
 
-## Project Structure
+**Note:** The match percentage represents required-skill keyword coverage. It is not a measure of overall candidate quality or a guarantee of job suitability.
+
+---
+
+## ✨ Features
+
+- **PDF and TXT Support:** Extract readable text from PDF and TXT resumes.
+- **Skill Matching:** Identify technical skills using configurable keywords.
+- **Skill Aliases:** Recognize alternative names for supported skills.
+- **Missing Skill Detection:** Identify skills absent from a candidate's resume.
+- **Match Score Calculation:** Calculate percentage-based keyword coverage.
+- **Candidate Ranking:** Rank multiple candidates according to their match scores.
+- **Custom Job Requirements:** Allow recruiters to define their own required skills.
+- **CSV Export:** Generate downloadable candidate analysis reports.
+- **Interactive Dashboard:** Analyze resumes through a Streamlit web interface.
+- **Error Handling:** Handle unsupported, empty, or unreadable resume files.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| PyMuPDF | PDF text extraction |
+| Pandas | Data manipulation and CSV reporting |
+| Regular Expressions | Keyword and skill matching |
+| pathlib | File and directory handling |
+
+---
+
+## 📁 Project Structure
 
 ```text
 Resume-matcher/
 │
 ├── Resumes/
-│   └── resume.txt
+│   ├── resume.txt
+│   ├── resume2.txt
+│   └── resume3.txt
 │
 ├── output/
+│   └── candidate_report.csv
 │
 ├── sample_data/
 │   └── extractor.py
@@ -43,65 +72,119 @@ Resume-matcher/
 ├── config.py
 ├── matcher.py
 ├── scoring.py
+├── ranker.py
 ├── report.py
 ├── app.py
 │
 ├── test_extractor.py
 ├── test_matcher.py
+├── test_ranking.py
+├── test_report.py
 │
 ├── requirements.txt
 └── README.md
 ```
 
-## How It Works
+---
 
-1. **Resume Input:** Provide a resume in PDF or TXT format.
-2. **Text Extraction:** Extract readable text using PyMuPDF or Python file handling.
-3. **Skill Configuration:** Load required skills and their alternative names.
-4. **Skill Matching:** Compare resume content against the required skills.
-5. **Result Generation:** Display matched and missing skills.
+## ⚙️ Installation and Setup
 
-## Installation
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd Resume-matcher
 ```
 
-Create and activate a Conda environment:
+### 2. Create a Conda environment
 
 ```bash
 conda create -n resume_matcher python=3.11 -y
+```
+
+### 3. Activate the environment
+
+```bash
 conda activate resume_matcher
 ```
 
-Install dependencies:
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Usage
+---
 
-Test resume text extraction:
+## ▶️ Running the Application
 
-```bash
-python test_extractor.py
-```
-
-Test skill matching:
+Start the Streamlit application:
 
 ```bash
-python test_matcher.py
+streamlit run app.py
 ```
 
-## Example Output
+Open the application in your browser:
+
+```text
+http://localhost:8501
+```
+
+### How to use
+
+1. Open the Resume Keyword Matcher application.
+2. Enter the required job skills in the sidebar.
+3. Upload one or multiple PDF/TXT resumes.
+4. Click **Analyze Resumes**.
+5. View candidate rankings and match percentages.
+6. Expand individual candidates to inspect matched and missing skills.
+7. Download the candidate analysis report as a CSV file.
+
+---
+
+## 🧠 How It Works
+
+### 1. Resume Text Extraction
+
+The application extracts readable text from uploaded PDF and TXT files using PyMuPDF and Python file handling.
+
+### 2. Skill Configuration
+
+Required technical skills are maintained in a configurable list. Alternative names for selected skills are defined using a skill alias dictionary.
+
+### 3. Keyword Matching
+
+The application uses Python regular expressions to identify required skills in the extracted resume text.
+
+### 4. Match Score Calculation
+
+The match score is calculated using:
+
+**Match Score = (Number of Matched Skills / Total Required Skills) × 100**
+
+For example, if a job requires 10 skills and a candidate possesses 7:
+
+```text
+Match Score = (7 / 10) × 100
+            = 70%
+```
+
+### 5. Candidate Ranking
+
+Candidates are sorted in descending order according to their calculated match percentages.
+
+### 6. Report Generation
+
+Pandas converts the candidate analysis into a structured DataFrame and exports it as a downloadable CSV report.
+
+---
+
+## 📊 Example Output
 
 ```text
 RESUME SKILL ANALYSIS
-========================================
+
+Candidate: Rahul Sharma
 
 Matched Skills:
 [+] Python
@@ -109,43 +192,85 @@ Matched Skills:
 [+] SQL
 [+] Pandas
 [+] NumPy
+[+] Git
+[+] FastAPI
 
 Missing Skills:
 [-] Deep Learning
-[-] FastAPI
-[-] Git
+[-] Scikit-learn
+[-] C++
 
 Total Required Skills: 10
 Matched Skills: 7
 Missing Skills: 3
+
+Resume Match Score: 70%
 ```
 
-*Example output is illustrative; actual results depend on the resume and configured skills.*
+*Illustrative output; actual results depend on the uploaded resume and configured skills.*
 
-## Future Improvements
+---
 
-- Calculate resume match percentage.
-- Rank multiple candidates based on their scores.
-- Support batch processing of multiple resumes.
-- Export candidate analysis to CSV.
-- Develop an interactive Streamlit dashboard.
-- Improve matching accuracy and reduce false positives.
+## 📈 Candidate Ranking
 
-## Current Development Status
+The application compares multiple candidates and ranks them based on their keyword match scores.
 
-The project is under active development.
+| Rank | Candidate | Match Score |
+|---:|---|---:|
+| 1 | Candidate A | 90% |
+| 2 | Candidate B | 80% |
+| 3 | Candidate C | 70% |
 
-- [x] PDF and TXT text extraction
-- [x] Configurable skill requirements
-- [x] Skill matching logic
-- [ ] Resume match scoring
-- [ ] Candidate ranking
-- [ ] CSV report generation
-- [ ] Streamlit dashboard
+*Illustrative ranking.*
 
-## Author
+---
+
+## 📥 CSV Report
+
+The application generates a CSV report containing:
+
+- Candidate rank
+- Candidate name
+- Match score
+- Matched skills
+- Missing skills
+
+The report can be downloaded and opened using Microsoft Excel or other spreadsheet applications.
+
+---
+
+## 🔮 Future Improvements
+
+- Semantic skill matching using NLP and sentence embeddings.
+- OCR support for scanned PDF resumes.
+- Experience and education-based analysis.
+- Job description parsing and automatic skill extraction.
+- Improved synonym detection and contextual matching.
+- Candidate filtering and advanced analytics.
+- Cloud deployment and persistent report storage.
+
+---
+
+## ⚠️ Limitations
+
+- The current system uses rule-based keyword matching.
+- It may not recognize skills expressed using unsupported synonyms or different wording.
+- PDF text extraction may not work for image-only scanned documents without OCR.
+- Match percentages measure keyword coverage rather than overall candidate suitability.
+- Candidate ranking should be treated as an initial screening aid, not an automated hiring decision.
+
+---
+
+## 👨‍💻 Author
 
 **Sanket Pradhan**
 
 CSE Student | Python Developer | Aspiring AI/ML Engineer
 
+Interested in Python, Machine Learning, Deep Learning, and Backend Development.
+
+---
+
+## 📜 License
+
+This project is intended for educational and internship purposes. Add an appropriate open-source license if you plan to distribute it publicly.
