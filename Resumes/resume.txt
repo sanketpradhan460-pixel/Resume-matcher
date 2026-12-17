@@ -1,0 +1,5 @@
+Name: Rahul Sharma
+
+Skills:
+Python, Machine Learning,
+SQL, Pandas, NumPy,Matplotlib,
