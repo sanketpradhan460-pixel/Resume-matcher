@@ -5,11 +5,7 @@ from pathlib import Path
 
 def extract_text(file_path):
 
-   
     file_path = Path(file_path).resolve()
-
-    print("Checking file:", file_path)
-    print("File exists:", file_path.exists())
 
     if not file_path.exists():
         raise FileNotFoundError(f"File not found: {file_path}")
@@ -20,16 +16,35 @@ def extract_text(file_path):
 
         text = ""
 
-        with pymupdf.open(file_path) as doc:
-            for page in doc:
-                text += page.get_text() + "\n"
+        try:
+            with pymupdf.open(file_path) as doc:
 
-        return text
+                for page in doc:
+                    text += page.get_text() + "\n"
+
+        except Exception as error:
+            raise ValueError(f"Unable to read PDF: {error}")
 
     elif extension == ".txt":
 
-        with open(file_path, "r", encoding="utf-8", errors="replace") as file:
-            return file.read()
+        try:
+            with open(
+                file_path,
+                "r",
+                encoding="utf-8",
+                errors="replace"
+            ) as file:
+                text = file.read()
+
+        except OSError as error:
+            raise ValueError(f"Unable to read TXT file: {error}")
 
     else:
         raise ValueError("Only PDF and TXT files are supported.")
+
+    if not text.strip():
+        raise ValueError(
+            "No readable text found. The PDF may be scanned or the file may be empty."
+        )
+
+    return text
