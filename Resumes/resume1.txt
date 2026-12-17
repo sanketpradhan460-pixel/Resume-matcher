@@ -1,0 +1,5 @@
+Name: Priya Sharma
+
+Skills:
+Python, SQL, Machine Learning, Pandas,
+NumPy, Scikit-learn, FastAPI, Git

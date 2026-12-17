@@ -3,21 +3,22 @@ import re
 from config import REQUIRED_SKILLS, SKILL_ALIASES
 
 
-def match_skills(resume_text):
+def match_skills(resume_text, required_skills=None):
 
     resume_text = resume_text.lower()
+
+    if required_skills is None:
+        required_skills = REQUIRED_SKILLS
 
     matched_skills = []
     missing_skills = []
 
-
-    for skill in REQUIRED_SKILLS:
+    for skill in required_skills:
 
         aliases = SKILL_ALIASES.get(skill, [skill])
 
         found = False
 
-        
         for alias in aliases:
 
             pattern = (
