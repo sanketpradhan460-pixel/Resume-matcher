@@ -1,3 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+python-dotenv
+pydantic
+email-validator
 streamlit
-pymupdf
 pandas
+PyMuPDF
